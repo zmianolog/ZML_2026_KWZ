@@ -243,7 +243,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   <ul>
    <li>Laptop z rzutnikiem i internetem przez cały icebreaker.</li>
    <li>Adres strony icebreakera. Otwórz go na laptopie i kliknij „Prowadzę zajęcia · rzutnik”. Kod QR dla uczestników tworzy się sam.</li>
-   <li>Internet w telefonach uczestników (Wi-Fi sali albo dane komórkowe).</li>
+   <li>Internet w telefonach uczestników (Wi-Fi albo dane komórkowe).</li>
   </ul>
 
   <h2>4. Przygotowanie (dzień wcześniej, 10 minut)</h2>
@@ -267,7 +267,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
 
   <h3>Co mówić</h3>
   <div class="mow">Zanim zaczniemy, sprawdźmy, na ile jesteśmy do siebie podobni. Zeskanujcie kod i wpiszcie imię. Wystarczy pseudonim. Pytania będą się pojawiać na waszych telefonach.</div>
-  <div class="mow">Na telefonach widzicie teraz, z kim macie najwięcej wspólnego. Wstańcie i znajdźcie tę osobę. Sprawdźcie, w czym się różnicie.</div>
+  <div class="mow">Na telefonach widzicie teraz, z kim macie najwięcej wspólnego. Powiedzcie albo napiszcie na czacie, z kim macie najwięcej wspólnego i w czym się różnicie.</div>
   <div class="mow">Ta sama zmiana trafia do osób, które potrzebują różnych informacji. Jedni chcą znać cały plan, inni wolą zacząć. Dziś zobaczymy, jak to uwzględnić w komunikacji.</div>
 
   <h2>6. Wielkość grupy</h2>
@@ -283,7 +283,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
    <li><b>Na laptopie jest „Tryb bez połączenia”:</b> sprawdź internet na laptopie i odśwież stronę. Jeśli to nie pomoże, poprowadź tryb awaryjny (punkt 2).</li>
    <li><b>Telefon pokazuje „Brak połączenia z ekranem prowadzącej”:</b> uczestnik przełącza się z Wi-Fi na dane komórkowe i otwiera kod ponownie. Jeśli to nie pomoże, odpowiada we własnym tempie.</li>
    <li><b>Telefon nie skanuje kodu:</b> podaj adres widoczny pod kodem QR albo poproś sąsiada o przesłanie linku.</li>
-   <li><b>Brak internetu w sali:</b> otwórz plik z pendrive'a, kliknij „Prowadzę zajęcia · rzutnik” i poprowadź wersję bez telefonów. Uczestnicy stają po lewej stronie sali przy odpowiedzi A i po prawej przy B, a Ty wpisujesz wynik.</li>
+   <li><b>Uczestnicy nie mają internetu w telefonach:</b> poprowadź wersję bez telefonów. Pokazuj pytania na ekranie, uczestnicy podnoszą rękę w Teams przy odpowiedzi A, a potem przy B, a Ty wpisujesz wynik.</li>
    <li><b>Odświeżył się ekran prowadzącego:</b> sesja, osoby i odpowiedzi zostają.</li>
   </ul>
 
@@ -2752,8 +2752,20 @@ function kafelki(o, porownaj, klik){
     return '<'+tag+(klik?' type="button" data-poz="'+i+'" aria-label="Pozycja '+(i+1)+': '+(v==null?"puste":LIT[v])+'"':'')+' class="'+kl+'"><small>'+(i+1)+'</small><span>'+(v==null?"?":LIT[v])+'</span></'+tag+'>';
   }).join("")+'</div>';
 }
+var uAktywnaSpr = false;
 function uStart(){
-  if (!BAZA){ if(!u.tryb){ u.tryb="offline"; uZapisz(); } }
+  /* jeden QR: bez kodu w linku telefon pyta bazę o aktywną sesję prowadzącej */
+  if (BAZA && !uSesja && !uAktywnaSpr){
+    uAktywnaSpr = true;
+    var limit = new Promise(function(ok,nie){ setTimeout(function(){ nie(new Error("czas")); },6000); });
+    Promise.race([fetch(url("aktywna")).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }), limit]).then(function(k){
+      k = String(k||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);
+      if (k.length===4){ uSesja=k; if(u.sesja!==k){ u={sesja:k, id:losKod(12), imie:"", dolaczyl:false, tryb:"", krok:0, odp:[], por:[]}; uZapisz(); } }
+      uStart();
+    }).catch(function(){ uStart(); });
+    return;
+  }
+  if (!BAZA || !u.sesja){ if(!u.tryb || !u.sesja){ u.tryb="offline"; uZapisz(); } }
   else if (!u.tryb) { u.tryb="online"; uZapisz(); }
   if (uOnline() && u.dolaczyl) uPolacz();
   uRysuj();
@@ -2805,9 +2817,9 @@ function uKodHtml(){
     var najm = uWyniki.length>2 ? uWyniki[uWyniki.length-1] : null;
     h += '<div class="ram zl"><h2>Najbardziej podobni do Ciebie</h2><ol class="moje">'+uWyniki.slice(0,najm?2:1).map(function(w){ return '<li><b>'+esc(w.imie)+'</b> · '+w.z+' z '+w.w+'</li>'; }).join("")+'</ol>'+
       (najm?'<p style="margin-top:8px;font-size:16px">Najmniej wspólnego masz z: <b>'+esc(najm.imie)+'</b> · '+najm.z+' z '+najm.w+'</p>':'')+'</div>'+
-      '<div class="ram"><h2>Teraz wstań</h2><p>Znajdź te osoby w sali i sprawdźcie, w czym się różnicie.</p></div>';
+      '<div class="ram"><h2>Na koniec</h2><p>Gdy prowadząca poprosi, powiedz, z kim masz najwięcej wspólnego, i sprawdźcie, w czym się różnicie.</p></div>';
   } else {
-    h += '<div class="ram zl"><h2>Teraz wstań i porównaj kody</h2><ol><li>Pokaż swój kod co najmniej trzem osobom.</li><li>Policzcie, na ilu pozycjach macie tę samą literę.</li><li>Znajdź osobę z najwyższą zgodnością. Zgodność 8 z 10 lub więcej to Twój „bliźniak”.</li></ol></div>';
+    h += '<div class="ram zl"><h2>Porównaj kody na czacie Teams</h2><ol><li>Wklej swój kod na czacie spotkania.</li><li>Porównaj go z kodami innych osób: policz, na ilu pozycjach macie tę samą literę.</li><li>Znajdź osobę z najwyższą zgodnością. Zgodność 8 z 10 lub więcej to Twój „bliźniak”.</li></ol></div>';
   }
   h += '<button class="przycisk'+(uOnline()&&uWyniki&&uWyniki.length?' dr':'')+'" id="u-por">Policz zgodność z kodem innej osoby</button>'+
     '<details class="ram"><summary>Pokaż moje odpowiedzi</summary><ol class="moje">'+PYTANIA.map(function(p,i){ var v=u.odp[i]; return '<li>'+(v==null?'brak odpowiedzi':'<b>'+LIT[v]+'</b> · '+esc(cap(p[v+1])))+'</li>';}).join("")+'</ol></details>'+
@@ -2928,8 +2940,10 @@ function szac(){ return !pOnline() && p.tryb==="szac"; }
 function jedn(v){ return szac()?v+"%":String(v); }
 function adresUczestnika(){
   var a = Q.get("adres");
-  if (!a) a = /^https?:$/.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : czytaj(KA, ADRES_DOMYSLNY);
-  return a + (pOnline()?"?s="+p.kod+(Q.get("baza")?"&baza="+encodeURIComponent(BAZA):""):"") + "#u";
+  if (a) return a + (pOnline()?"?s="+p.kod+(Q.get("baza")?"&baza="+encodeURIComponent(BAZA):""):"") + "#u";
+  /* jeden QR i jeden link: strona z zadaniami (folder, w którym leży icebreaker) */
+  a = /^https?:$/.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : czytaj(KA, ADRES_DOMYSLNY);
+  return a.replace(/[^\/]*$/,"");
 }
 function qrSvg(tekst){
   try{ var q=qrcode(0,"M"); q.addData(tekst); q.make(); return q.createSvgTag({cellSize:4,margin:0,scalable:true}); }
@@ -2945,6 +2959,7 @@ function pStart(){
   if (BAZA && !pSluch && pStan!=="offline"){
     var t = setTimeout(function(){ if(!pSesja && pStan!=="ok") { pStan="offline"; pRysuj(); } }, 8000);
     zapisz("PATCH","sesje/"+p.kod,{start:Date.now(), pytanie: Math.min(p.ekran, N+1)}).then(function(){
+      zapisz("PUT","aktywna",p.kod).catch(function(){});
       pSluch = nasluch("sesje/"+p.kod, function(d){ clearTimeout(t); pSesja=d||{}; pStan="ok"; pRysuj(); },
         function(st){ if(st==="ok"||st==="polaczono"){ clearTimeout(t); pStan="ok"; } else if(st==="przerwa" && pStan==="ok"){ pStan="przerwa"; } pZnacznik(); });
     }).catch(function(){ clearTimeout(t); pStan="offline"; pRysuj(); });
@@ -2978,7 +2993,7 @@ function pRysuj(){
     var cel=adresUczestnika(), plik=!/^https?:$/.test(location.protocol);
     h='<div class="start"><div><h2>Zeskanuj kod aparatem telefonu</h2>'+
       (online?'<ol class="kroki"><li>Wpisz imię i dołącz.</li><li>Odpowiadaj na pytania, które pojawią się na telefonie.</li><li>Na końcu zobaczysz, kto jest najbardziej podobny do Ciebie.</li></ol>'
-             :'<ol class="kroki"><li>Odpowiedz na 10 szybkich pytań.</li><li>Zobacz swój kod z 10 liter.</li><li>Wstań i znajdź osobę najbardziej podobną do Ciebie.</li></ol>')+
+             :'<ol class="kroki"><li>Odpowiedz na 10 szybkich pytań.</li><li>Zobacz swój kod z 10 liter.</li><li>Porównaj kod na czacie Teams i znajdź osobę najbardziej podobną do Ciebie.</li></ol>')+
       '<div class="adr">'+esc(cel.replace(/^https?:\/\//,""))+'</div>'+
       '<div class="teams"><button type="button" id="p-kopiuj">Kopiuj link do Teams</button><span class="ok" id="p-skop" aria-live="polite"></span></div>'+
       (online?'<div class="licz-duzy"><b>'+lista.length+'</b> '+osob(lista.length)+' '+(lista.length===1?'dołączyła':osob(lista.length)==='osoby'?'dołączyły':'dołączyło')+' <span class="kod-s">kod sesji: '+p.kod+'</span></div>'+chipy(lista,null)
@@ -3003,7 +3018,7 @@ function pRysuj(){
       h+='<div class="wskaz">Wyniki pokażą się, gdy odpowiedzą wszyscy. Ktoś wyszedł albo nie odpowiada? Kliknij „NASTĘPNE” albo pokaż wyniki klawiszem W.</div>'+
         (brakuje.length&&brakuje.length<lista.length?'<div class="czekamy"><span>Czekamy na:</span>'+chipy(brakuje.slice(0,30),null).replace('<div class="chipy">','<div class="chipy">')+(brakuje.length>30?'<span class="chip">+'+(brakuje.length-30)+'</span>':'')+'</div>':'');
     }
-    else h+='<div class="wskaz">'+(szac()?'Duża grupa: poproś, żeby wstały osoby z odpowiedzią A (albo przeszły na lewą stronę sali). Oszacuj proporcję i ustaw ją przyciskami co 10%. Możesz też kliknąć „Dalej” i pominąć.':'Ręce w górę: kto wybrał A? Potem: kto wybrał B? Wpisz liczby albo kliknij „Dalej”, żeby pominąć liczenie.')+'</div>';
+    else h+='<div class="wskaz">'+(szac()?'Duża grupa: poproś, żeby osoby z odpowiedzią A podniosły rękę w Teams. Oszacuj proporcję i ustaw ją przyciskami co 10%. Możesz też kliknąć „Dalej” i pominąć.':'Ręce w górę w Teams: kto wybrał A? Potem: kto wybrał B? Wpisz liczby albo kliknij „Dalej”, żeby pominąć liczenie.')+'</div>';
   } else if (e===N+1){
     var st=statystyki();
     h='<div style="display:flex;align-items:baseline;gap:2vw"><h2 style="margin-bottom:1vh;font-size:clamp(24px,3.2vw,56px)">Jak odpowiedziała grupa</h2><span style="flex:1"></span>'+(online?'':'<button class="link" id="p-czysc">Wyczyść głosy</button>')+'</div><div class="slupki">'+PYTANIA.map(function(q,i){
