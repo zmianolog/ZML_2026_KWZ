@@ -150,7 +150,51 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
 .kod-s{margin-left:auto;font-size:.75em;color:var(--g);letter-spacing:.12em;background:var(--mj);border-radius:12px;padding:.15em .6em}
 .postep{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.4vw;margin:-1.4vh 0 2vh;font-size:clamp(16px,1.6vw,28px);color:var(--t2);font-weight:800}
 .postep b{color:var(--g)}.postep .pas-p{height:12px}
-.postep.gotowe span{color:var(--ok)}.postep.gotowe .pas-p i{background:var(--ok)}
+.postep.gotowe span{color:var(--ok)}
+#p-kosz{display:inline-flex;align-items:center;gap:8px}
+#p-kosz[hidden]{display:none}
+#p-kosz.pot{background:#C8202E;color:#fff;border-color:#C8202E}
+/* wyniki pytania na żywo: pasek A/B z imionami (v3) */
+.wyn{margin-top:14px}
+.wyn-im{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px;min-height:30px}
+.wyn-im .l,.wyn-im .r{display:flex;flex-wrap:wrap;gap:5px;max-width:50%;align-content:flex-end}
+.wyn-im .r{justify-content:flex-end}
+.wyn-im span{font-size:14px;font-weight:700;padding:3px 9px;border-radius:99px;background:#E3EAF0;color:var(--g);white-space:nowrap}
+.wyn-im .r span{background:#FBF1D3;color:var(--nm)}
+.wyn-im span.ja{box-shadow:0 0 0 2px currentColor inset;font-weight:800}
+.wyn-im span.wiec{background:transparent!important;box-shadow:none;color:var(--t2)}
+.wyn-bar{position:relative;display:flex;height:48px;border-radius:14px;overflow:hidden;background:var(--m)}
+.wyn-bar .a{background:var(--g);width:50%;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.wyn-pc{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-weight:800;font-size:21px;pointer-events:none}
+.wyn-pc .pa{color:#fff}.wyn-pc .pb{color:var(--nm)}
+.wyn-op{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-weight:800;font-size:15px;color:var(--g)}
+.wyn-op span:last-child{color:var(--nm);text-align:right}
+.wyn-ile{font-size:14px;color:var(--t2);margin-top:6px;text-align:center}
+.zap-mal{font-size:15px;color:var(--t2);margin:6px 0 2px}.zap-mal b{color:var(--g)}
+/* ekran prowadzącej */
+.pq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3vw;flex:1;min-height:0;align-items:center}
+.pq-l{display:flex;flex-direction:column;gap:2.2vh}
+.pq-l h2{margin:0}
+.pq-op{display:flex;flex-direction:column;gap:1vh;font-size:clamp(18px,1.9vw,34px);font-weight:800}
+.pq-op .A{color:var(--g)}.pq-op .B{color:var(--nm)}
+.pq-op i{font-style:normal;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;margin-right:.5em;background:var(--g);color:#fff;font-size:.8em}
+.pq-op .B i{background:var(--m);color:var(--nm)}
+.nast{align-self:flex-start;border:0;border-radius:999px;padding:1.8vh 3.4vw;font-family:inherit;font-weight:800;font-size:clamp(22px,2.4vw,44px);line-height:1;color:#fff;cursor:pointer;transition:background .3s}
+.nast.czerwony{background:#C8202E}
+.nast.zielony{background:#2E8B57;animation:nastPuls 1.3s ease-in-out infinite}
+@keyframes nastPuls{0%,100%{box-shadow:0 0 0 0 rgba(46,139,87,.55);transform:scale(1)}50%{box-shadow:0 0 0 18px rgba(46,139,87,0);transform:scale(1.04)}}
+#p-dalej.czerwony{background:#C8202E;color:#fff}
+#p-dalej.zielony{background:#2E8B57;color:#fff;animation:nastPuls 1.3s ease-in-out infinite}
+.czek-mal{font-size:clamp(13px,1.1vw,19px);color:var(--t2);line-height:1.4}
+.czek-mal b{color:var(--g)}
+.pq-p .wyn-im{min-height:6vh}
+.pq-p .wyn-im span{font-size:clamp(14px,1.25vw,22px);padding:.25em .7em}
+.pq-p .wyn-bar{height:clamp(56px,11vh,110px);border-radius:20px}
+.pq-p .wyn-pc{font-size:clamp(24px,3vw,54px);padding:0 1.2vw}
+.pq-p .wyn-op{font-size:clamp(16px,1.6vw,28px)}
+.pq-p .wyn-ile{font-size:clamp(14px,1.2vw,22px)}
+@media (prefers-reduced-motion:reduce){.wyn-bar .a{transition:none}.nast.zielony,#p-dalej.zielony{animation:none}}
+.postep.gotowe .pas-p i{background:var(--ok)}
 .polacz{font-size:.8em;padding:.2em .7em;border-radius:99px;margin-left:.6em;background:var(--tlo)}
 .polacz.ok{color:var(--ok)}.polacz.przerwa,.polacz.laczy{color:#B5651D}.polacz.offline{color:#C8202E}
 .wnioski.trzy{grid-template-columns:1fr 1fr 1fr}
@@ -177,6 +221,13 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   #instrukcja h2{break-after:avoid}
   #instrukcja table,#instrukcja .mow{break-inside:avoid}
 }
+
+/* nagrody po odpowiedzi */
+#nagroda{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#nagroda i{position:absolute;display:block;will-change:transform,opacity}
+#nagroda .gw{width:16px;height:16px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#nagroda .gw5{width:18px;height:18px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#nagroda .sl{font-style:normal;font-weight:800;font-size:22px;color:var(--g);background:#fff;border:2px solid var(--m);border-radius:999px;padding:6px 18px;box-shadow:0 6px 18px rgba(31,68,96,.18);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -212,6 +263,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   <span class="skr" id="p-skr"></span>
   <button class="dr" id="p-pe">Pełny ekran</button>
   <button class="dr" id="p-ins">Instrukcja</button>
+  <button class="dr kosz" id="p-kosz" title="Usuń imiona i odpowiedzi tej grupy" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg><span>Wyczyść</span></button>
  </div>
 </section>
 
@@ -2703,6 +2755,36 @@ function nasluch(sciezka, zmiana, stan){
   return {zamknij:function(){ es.close(); }};
 }
 
+
+/* ===== wyniki pytania: pasek A/B z imionami, płynnie przesuwany między pytaniami ===== */
+var OST_PCT = {};
+function wynHtml(i, lista, jaId, maxIm){
+  var A=[], B=[];
+  lista.forEach(function(o){ var v=o.odp[i]; if(v===0) A.push(o); else if(v===1) B.push(o); });
+  function im(t){ var ja=t.filter(function(o){ return o.id===jaId; }), inni=t.filter(function(o){ return o.id!==jaId; });
+    var w=ja.concat(inni), pok=w.slice(0,maxIm);
+    return pok.map(function(o){ return '<span'+(o.id===jaId?' class="ja"':'')+'>'+esc(o.imie)+(o.id===jaId?' (Ty)':'')+'</span>'; }).join('')+(w.length>maxIm?'<span class="wiec">+'+(w.length-maxIm)+'</span>':''); }
+  var s=A.length+B.length, pa = s? Math.round(A.length*100/s) : null;
+  return '<div class="wyn" data-pa="'+(pa==null?'':pa)+'"><div class="wyn-im"><div class="l">'+im(A)+'</div><div class="r">'+im(B)+'</div></div>'+
+    '<div class="wyn-bar"><div class="a"></div><div class="wyn-pc"><span class="pa"></span><span class="pb"></span></div></div>'+
+    '<div class="wyn-op"><span>A · '+esc(opcja(i,1))+'</span><span>B · '+esc(opcja(i,2))+'</span></div>'+
+    '<div class="wyn-ile">'+(s? s+' '+(s===1?'odpowiedź':(s%10>=2&&s%10<=4&&(s%100<12||s%100>14))?'odpowiedzi':'odpowiedzi'):'Czekamy na pierwsze odpowiedzi')+'</div></div>';
+}
+function animujWyn(root, klucz){
+  var w=root.querySelector('.wyn'); if(!w) return;
+  var a=w.querySelector('.a'), ea=w.querySelector('.pa'), eb=w.querySelector('.pb');
+  var od = OST_PCT[klucz]; if(od==null) od=50;
+  a.style.transition='none'; a.style.width=od+'%'; void a.offsetWidth; a.style.transition='';
+  if (w.dataset.pa===''){ ea.textContent=''; eb.textContent=''; return; }
+  var cel=+w.dataset.pa; OST_PCT[klucz]=cel;
+  ea.textContent=od+'%'; eb.textContent=(100-od)+'%';
+  if (od===cel){ return; }
+  requestAnimationFrame(function(){ a.style.width=cel+'%'; });
+  var t0=null, T=900;
+  function krok(t){ if(!t0) t0=t; var x=Math.min(1,(t-t0)/T), e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, v=Math.round(od+(cel-od)*e);
+    ea.textContent=v+'%'; eb.textContent=(100-v)+'%'; if(x<1) requestAnimationFrame(krok); }
+  requestAnimationFrame(krok);
+}
 /* =====================================================================
    OBLICZENIA WSPÓLNE
    ===================================================================== */
@@ -2740,7 +2822,7 @@ window.addEventListener("hashchange", trasa);
 var u = czytaj(KU, {});
 var uSesja = (Q.get("s")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);
 if (!u.id || (uSesja && u.sesja!==uSesja)){ u = {sesja:uSesja, id:losKod(12), imie:"", dolaczyl:false, tryb:"", krok:0, odp:[], por:[]}; }
-var uPyt = null, uSluch = null, uOst = -1, uTimer = null, uWyniki = null, uPolaczenie = "";
+var uOsobyD = {}; var uPyt = null, uSluch = null, uOst = -1, uTimer = null, uWyniki = null, uPolaczenie = "";
 function uZapisz(){ pisz(KU,u); }
 function uOnline(){ return u.tryb==="online"; }
 function kodTxt(o){ var a=[]; for(var i=0;i<N;i++) a.push(o[i]==null?"·":LIT[o[i]]); return a.join("").replace(/^(.{5})/,"$1 "); }
@@ -2774,11 +2856,14 @@ function uPolacz(){
   if (uSluch) return;
   clearTimeout(uTimer);
   uTimer = setTimeout(function(){ if(uPyt===null) uAwaria(); }, 8000);
-  uSluch = nasluch("sesje/"+u.sesja+"/pytanie", function(v){
+  uSluch = nasluch("sesje/"+u.sesja, function(d){
     clearTimeout(uTimer);
+    var v = d===null ? null : (d && typeof d==="object" ? d.pytanie : undefined);
+    uOsobyD = (d && d.osoby) || {};
     if (v===null && uPyt!==null && uPyt>0){ uSluch.zamknij(); uSluch=null; uPyt=N+1; uRysuj(); return; }   /* sesja zakończona i usunięta */
     var nowe = typeof v==="number"?v:0;
     if (nowe!==uPyt){ uPyt=nowe; if(uPyt>N) uPobierzWyniki(); uRysuj(); window.scrollTo(0,0); }
+    else if (uPyt>=1 && uPyt<=N && u.odp[uPyt-1]!=null) uRysuj();   /* wyniki pytania na żywo */
   }, function(st){
     uPolaczenie = st;
     if (st==="polaczono" && uPyt!==null){ uWyslijWszystko(); }   /* po ponownym połączeniu dośle zaległe odpowiedzi */
@@ -2800,6 +2885,13 @@ function uPobierzWyniki(){
     Object.keys(os).forEach(function(id){ if(id===u.id) return; var z=zgodnosc(ja,odpOsoby(os[id])); if(z.w>=5) w.push({imie:os[id].imie, z:z.z, w:z.w}); });
     w.sort(function(a,b){ return b.z/b.w-a.z/a.w; }); uWyniki=w; uRysuj();
   }).catch(function(){});
+}
+function uLista(){
+  var l=Object.keys(uOsobyD).filter(function(id){ return uOsobyD[id]&&uOsobyD[id].imie; }).map(function(id){ return {id:id, imie:uOsobyD[id].imie, odp:odpOsoby(uOsobyD[id])}; });
+  var ja=l.filter(function(o){ return o.id===u.id; })[0];
+  if (!ja){ ja={id:u.id, imie:u.imie, odp:[]}; l.push(ja); }
+  ja.odp = pelne(u.odp);
+  return l;
 }
 function uPytanieHtml(i, online){
   var p = PYTANIA[i], v = u.odp[i];
@@ -2838,17 +2930,53 @@ function uPorHtml(){
     '<button class="przycisk dr" id="u-wyczysc">Wyczyść i porównaj z kolejną osobą</button>'+
     '<button class="przycisk" id="u-kod">Wróć do mojego kodu</button></div>';
 }
+
+/* ===== Nagrody po odpowiedzi: 10 lekkich animacji, każda raz na 10 pytań, w losowej kolejności ===== */
+var NAG_KOL=["#1F4460","#E8B62C","#163450","#F2CD5C","#2F5F82"];
+var NAG_SLOWA=["Jest!","Super!","Dzięki!","Brawo!","Świetnie!","Zapisane!","Pięknie!","Tak trzymać!","Mamy to!","Ekstra!"];
+function nagMieszaj(n){ var a=[]; for(var i=0;i<n;i++) a.push(i); for(i=n-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function nagroda(nr){
+  try{
+    if(!u.nag || u.nag.length!==10){ u.nag=nagMieszaj(10); u.nagS=nagMieszaj(10); uZapisz(); }
+    var war=u.nag[nr%10], slowo=NAG_SLOWA[u.nagS[nr%10]];
+    var w=$("nagroda"); if(!w){ w=document.createElement("div"); w.id="nagroda"; w.setAttribute("aria-hidden","true"); document.body.appendChild(w); }
+    w.innerHTML="";
+    var W=innerWidth, H=innerHeight, ogr=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function el(kl,x,y,r,k){ var e=document.createElement("i"); if(kl) e.className=kl; e.style.left=x+"px"; e.style.top=y+"px"; if(r!=null){ e.style.width=e.style.height=r+"px"; if(!kl) e.style.borderRadius="50%"; } e.style.background=k||NAG_KOL[Math.floor(Math.random()*NAG_KOL.length)]; w.appendChild(e); return e; }
+    function anim(e,kl,ms,op){ if(!e.animate){ e.remove(); return; } var a=e.animate(kl,Object.assign({duration:ms,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"},op||{})); a.onfinish=function(){ e.remove(); }; }
+    function los(a,b){ return a+Math.random()*(b-a); }
+    /* słowo pochwały w górnej części ekranu (zawsze, także przy ograniczonym ruchu) */
+    var sl=document.createElement("i"); sl.className="sl"; sl.textContent=slowo; sl.style.background="#fff"; sl.style.left="50%"; sl.style.top=Math.round(H*0.11)+"px"; w.appendChild(sl);
+    anim(sl, ogr?[{opacity:0,transform:"translateX(-50%)"},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0,transform:"translateX(-50%)"}]
+               :[{opacity:0,transform:"translateX(-50%) scale(.6)"},{opacity:1,transform:"translateX(-50%) scale(1.08)",offset:.25},{opacity:1,transform:"translateX(-50%) scale(1)",offset:.75},{opacity:0,transform:"translateX(-50%) translateY(-14px) scale(.96)"}], 1400);
+    if(ogr) return;
+    var cx=W/2, cy=H*0.16, n, i, e, k, d;
+    function wybuch(x,y,ile,zasieg,kl,ms){ for(var j=0;j<ile;j++){ var kt=Math.PI*2*j/ile+los(-.15,.15), dd=zasieg*los(.55,1); var q=el(kl,x,y,kl?null:los(5,9)); anim(q,[{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(kt)*dd+"px),calc(-50% + "+(Math.sin(kt)*dd+12)+"px)) scale(1)",opacity:1,offset:.7},{transform:"translate(calc(-50% + "+Math.cos(kt)*dd*1.08+"px),calc(-50% + "+(Math.sin(kt)*dd+30)+"px)) scale(.6)",opacity:0}], ms||1200); } }
+    switch(war){
+      case 0: /* fajerwerk */ wybuch(cx,cy+10,22,Math.min(W,520)*0.32); break;
+      case 1: /* podwójny fajerwerk */ wybuch(W*0.22,H*0.2,14,W*0.18,null,1100); setTimeout(function(){ wybuch(W*0.78,H*0.14,14,W*0.18,null,1100); },220); break;
+      case 2: /* gwiazdki rozbłyskują */ for(i=0;i<12;i++){ e=el("gw",los(16,W-32),los(H*0.04,H*0.3)); d=los(0,500); anim(e,[{transform:"scale(0) rotate(0deg)",opacity:0},{transform:"scale(1.3) rotate(45deg)",opacity:1,offset:.4},{transform:"scale(0) rotate(90deg)",opacity:0}],900,{delay:d}); } break;
+      case 3: /* konfetti z góry */ for(i=0;i<26;i++){ e=el(null,los(0,W),-20); e.style.width=los(6,10)+"px"; e.style.height=los(10,16)+"px"; e.style.borderRadius="2px"; k=los(-60,60); anim(e,[{transform:"translateY(0) rotate(0deg)",opacity:1},{transform:"translate("+k+"px,"+los(H*0.22,H*0.38)+"px) rotate("+los(-540,540)+"deg)",opacity:0}],los(1100,1500),{delay:los(0,250),easing:"cubic-bezier(.3,.4,.6,1)"}); } break;
+      case 4: /* iskry promieniście */ for(i=0;i<16;i++){ k=360*i/16; e=el(null,cx,cy+10); e.style.width="3px"; e.style.height="18px"; e.style.borderRadius="2px"; e.style.transformOrigin="50% 0"; anim(e,[{transform:"rotate("+k+"deg) translateY(10px) scaleY(.2)",opacity:1},{transform:"rotate("+k+"deg) translateY("+Math.min(W,520)*0.26+"px) scaleY(1)",opacity:0}],900); } break;
+      case 5: /* pierścień i kropki */ e=el(null,cx,cy+10,40,"transparent"); e.style.border="3px solid "+NAG_KOL[1]; e.style.boxSizing="border-box"; anim(e,[{transform:"translate(-50%,-50%) scale(.2)",opacity:1},{transform:"translate(-50%,-50%) scale(6)",opacity:0}],1000); wybuch(cx,cy+10,10,Math.min(W,520)*0.22,null,1000); break;
+      case 6: /* deszcz gwiazd z ukosa */ for(i=0;i<10;i++){ e=el("gw5",los(W*0.3,W+40),-30); anim(e,[{transform:"translate(0,0) rotate(0)",opacity:0},{opacity:1,offset:.15},{transform:"translate("+(-los(120,220))+"px,"+los(H*0.2,H*0.34)+"px) rotate(-200deg)",opacity:0}],1300,{delay:i*70}); } break;
+      case 7: /* spirala */ for(i=0;i<20;i++){ k=i*0.62; d=14+i*Math.min(W,520)*0.012; e=el(null,cx,cy+10,7); anim(e,[{transform:"translate(-50%,-50%) scale(0)",opacity:0},{transform:"translate(calc(-50% + "+Math.cos(k)*d+"px),calc(-50% + "+Math.sin(k)*d+"px)) scale(1)",opacity:1,offset:.5},{transform:"translate(calc(-50% + "+Math.cos(k)*d*1.4+"px),calc(-50% + "+Math.sin(k)*d*1.4+"px)) scale(.4)",opacity:0}],1100,{delay:i*25}); } break;
+      case 8: /* bąbelki z boków */ for(i=0;i<14;i++){ var lewy=i%2===0; e=el(null,lewy?los(4,40):los(W-50,W-10),H*0.45,los(8,16),"transparent"); e.style.border="2px solid "+NAG_KOL[i%2?1:0]; e.style.boxSizing="border-box"; anim(e,[{transform:"translate(0,0) scale(.4)",opacity:0},{opacity:1,offset:.2},{transform:"translate("+(lewy?1:-1)*los(10,40)+"px,"+(-los(H*0.25,H*0.4))+"px) scale(1)",opacity:0}],los(1100,1500),{delay:los(0,300)}); } break;
+      default: /* brokat: migotanie */ for(i=0;i<18;i++){ e=el(i%3?null:"gw",los(10,W-20),los(H*0.03,H*0.32),i%3?los(4,7):null); anim(e,[{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1.2)",offset:.3},{opacity:.2,offset:.55},{opacity:1,offset:.75},{opacity:0,transform:"scale(.6)"}],1200,{delay:los(0,350)}); }
+    }
+  }catch(er){}
+}
 function uRysuj(){
   var m = $("u-main"), h = "", klucz;
-  $("u-stopka").textContent = uOnline()?"Twoje imię i odpowiedzi widzi tylko prowadząca. Dane są usuwane po zajęciach.":"Twoje odpowiedzi zostają tylko na tym telefonie.";
+  $("u-stopka").textContent = uOnline()?"Twoje imię i odpowiedzi widzą wszyscy uczestnicy. Dane są usuwane po zajęciach.":"Twoje odpowiedzi zostają tylko na tym telefonie.";
   if (u.krok===N+2){ h=uPorHtml(); klucz="por"; }
   else if (uOnline()){
     if (!u.dolaczyl){
       h = '<div class="ek"><h1>Na ile jesteśmy <b>podobni?</b></h1>'+
         '<p>Odpowiesz na 10 szybkich pytań razem z całą grupą. Nie ma dobrych ani złych wyborów.</p>'+
         (u.sesja?'':'<label class="lb" for="u-kod">Kod sesji z ekranu prowadzącej (4 znaki)</label><input id="u-kod" class="pole kodpole" type="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">')+
-        '<label class="lb" for="u-imie">Twoje imię (może być pseudonim)</label>'+
-        '<input id="u-imie" class="pole" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="go" value="'+esc(u.imie)+'">'+
+        '<label class="lb" for="u-imie">Twoje imię (samo imię, do 12 znaków)</label>'+
+        '<input id="u-imie" class="pole" type="text" maxlength="12" autocomplete="given-name" enterkeyhint="go" value="'+esc(u.imie)+'">'+
         '<button class="przycisk" id="u-dolacz">Dołącz</button>'+
         '<div class="blad ukr" id="u-blad" role="alert"></div></div>';
       klucz="dolacz";
@@ -2861,8 +2989,10 @@ function uRysuj(){
       if (u.odp[i]==null){ h=uPytanieHtml(i,true); klucz="q"+i; }
       else {
         h = '<div class="ek"><div class="post"><span>Pytanie '+uPyt+' z '+N+'</span><span id="u-stan" class="stan"></span></div><div class="pas-p"><i style="width:'+(uPyt*100/N)+'%"></i></div>'+
-          '<div class="ram zap">Odpowiedź zapisana: <b>'+esc(opcja(i,u.odp[i]+1))+'</b></div>'+
-          '<div class="czek"><div class="krecik" aria-hidden="true"></div><p>'+(uPyt<N?'Poczekaj, aż wszyscy odpowiedzą. Następne pytanie pojawi się samo.':'To było ostatnie pytanie. Za chwilę zobaczysz swój wynik.')+'</p></div>'+
+          '<div class="pyt" style="margin-bottom:4px">'+esc(PYTANIA[i][0])+'</div>'+
+          '<div class="zap-mal">Twoja odpowiedź: <b>'+esc(opcja(i,u.odp[i]+1))+'</b>. Tak odpowiada grupa:</div>'+
+          wynHtml(i, uLista(), u.id, 8)+
+          '<p class="zap-mal" style="text-align:center;margin-top:14px">'+(uPyt<N?'Następne pytanie pojawi się samo, gdy prowadząca je włączy.':'To było ostatnie pytanie. Za chwilę zobaczysz swój wynik.')+'</p>'+
           '<button class="link" id="u-zmien">Zmień odpowiedź</button></div>';
         klucz="cz"+i;
       }
@@ -2880,9 +3010,10 @@ function uRysuj(){
   }
   if (klucz!==uOst){ h=h.replace('<div class="ek">','<div class="ek nowy">'); uOst=klucz; }
   m.innerHTML = h;
+  animujWyn(m, 'u');
 }
 function uDolacz(){
-  var pole=$("u-imie"), im=(pole.value||"").trim().replace(/\s+/g," ").slice(0,20), bl=$("u-blad");
+  var pole=$("u-imie"), im=(pole.value||"").trim().replace(/\s+/g," ").slice(0,12), bl=$("u-blad");
   if (!im){ bl.textContent="Wpisz imię albo pseudonim."; bl.classList.remove("ukr"); pole.focus(); return; }
   var pk=$("u-kod"), kod=u.sesja;
   if (pk){ kod=(pk.value||"").toUpperCase().replace(/[^A-Z0-9]/g,""); if(kod.length!==4){ bl.textContent="Wpisz 4-znakowy kod sesji z ekranu prowadzącej."; bl.classList.remove("ukr"); pk.focus(); return; } }
@@ -2901,7 +3032,7 @@ $("uczestnik").addEventListener("click", function(e){
   if (t.closest("#u-start")){ u.krok=1; uZapisz(); uRysuj(); return; }
   if ((b=t.closest(".opc"))){
     var i = uOnline()?uPyt-1:u.krok-1, v=+b.getAttribute("data-v");
-    u.odp[i]=v; uZapisz();
+    var nowa = u.odp[i]==null; u.odp[i]=v; uZapisz(); if(nowa) setTimeout(function(){ nagroda(i); }, uOnline()?240:0);
     $("u-main").querySelectorAll(".opc").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
     if (uOnline()){ var d={}; d["q"+i]=v; zapisz("PATCH","sesje/"+u.sesja+"/osoby/"+u.id+"/odp",d).catch(function(){}); setTimeout(function(){ uRysuj(); },220); }
     else setTimeout(function(){ u.krok++; uZapisz(); uRysuj(); window.scrollTo(0,0); }, 260);
@@ -2960,11 +3091,29 @@ function pStart(){
     var t = setTimeout(function(){ if(!pSesja && pStan!=="ok") { pStan="offline"; pRysuj(); } }, 8000);
     zapisz("PATCH","sesje/"+p.kod,{start:Date.now(), pytanie: Math.min(p.ekran, N+1)}).then(function(){
       zapisz("PUT","aktywna",p.kod).catch(function(){});
+      zapisz("PUT","starty/"+p.kod,Date.now()).catch(function(){});
+      sprzatnijStare();
       pSluch = nasluch("sesje/"+p.kod, function(d){ clearTimeout(t); pSesja=d||{}; pStan="ok"; pRysuj(); },
         function(st){ if(st==="ok"||st==="polaczono"){ clearTimeout(t); pStan="ok"; } else if(st==="przerwa" && pStan==="ok"){ pStan="przerwa"; } pZnacznik(); });
     }).catch(function(){ clearTimeout(t); pStan="offline"; pRysuj(); });
   }
   pRysuj();
+}
+/* zabezpieczenie: przy starcie nowej sesji usuwa sesje starsze niż 12 godzin */
+function sprzatnijStare(){
+  fetch(url("starty")).then(function(r){ return r.ok?r.json():null; }).then(function(st){
+    if (!st || typeof st!=="object") return;
+    var gr=Date.now()-12*3600*1000;
+    Object.keys(st).forEach(function(k){ if(k!==p.kod && typeof st[k]==="number" && st[k]<gr){ zapisz("DELETE","sesje/"+k).then(function(){ return zapisz("DELETE","starty/"+k); }).catch(function(){}); } });
+  }).catch(function(){});
+}
+function pWyczysc(){
+  var stary=p.kod;
+  return zapisz("DELETE","sesje/"+stary).then(function(){
+    zapisz("DELETE","starty/"+stary).catch(function(){});
+    if(pSluch){ pSluch.zamknij(); pSluch=null; } pSesja=null;
+    p={ekran:0, tryb:"licz", a:new Array(N).fill(0), b:new Array(N).fill(0), kod:losKod(4)}; pZapisz(); pStan="laczy"; pStart();
+  });
 }
 function pZnacznik(){ var z=$("p-polacz"); if(!z) return; z.className="polacz "+pStan; z.textContent = pStan==="ok"?"Połączono":pStan==="przerwa"?"Łączę ponownie…":pStan==="laczy"?"Łączę…":"Tryb bez połączenia"; }
 function osobyLista(){ var o=(pSesja&&pSesja.osoby)||{}; return Object.keys(o).filter(function(id){ return o[id]&&o[id].imie; }).map(function(id){ return {id:id, imie:o[id].imie, odp:odpOsoby(o[id])}; }); }
@@ -3005,20 +3154,27 @@ function pRysuj(){
     var i=e-1, q=PYTANIA[i], g=glosy(i);
     var odpow = online?lista.filter(function(o){ return o.odp[i]!=null; }).length:0, wszyscy = online && lista.length>0 && odpow===lista.length;
     var pokaz = !online || wszyscy || pPokaz;
-    h='<h2>'+esc(q[0])+'</h2>';
-    if (online) h+='<div class="postep'+(wszyscy?' gotowe':'')+'"><span>'+(wszyscy?'✓ Wszyscy odpowiedzieli':'Odpowiedziało')+' <b>'+odpow+' z '+lista.length+'</b></span><div class="pas-p"><i style="width:'+(lista.length?odpow*100/lista.length:0)+'%"></i></div></div>';
-    h+='<div class="para">'+[0,1].map(function(k){
+    if (online){
+      var brak = lista.filter(function(o){ return o.odp[i]==null; });
+      h='<div class="pq"><div class="pq-l"><h2>'+esc(q[0])+'</h2>'+
+        '<div class="pq-op"><span class="A"><i>A</i>'+esc(opcja(i,1))+'</span><span class="B"><i>B</i>'+esc(opcja(i,2))+'</span></div>'+
+        '<button type="button" class="nast '+(wszyscy?'zielony':'czerwony')+'" id="p-nast">'+(e<N?'NASTĘPNE →':'PODSUMOWANIE →')+'</button>'+
+        '<div class="czek-mal">'+(!lista.length?'Nikt jeszcze nie dołączył.':wszyscy?'Wszyscy odpowiedzieli. Skomentuj wynik i przejdź dalej.':'Czekamy na: <b>'+brak.slice(0,12).map(function(o){ return esc(o.imie); }).join(', ')+(brak.length>12?' i '+(brak.length-12)+' innych':'')+'</b>. Możesz przejść dalej w każdej chwili.')+'</div>'+
+        '</div><div class="pq-p">'+wynHtml(i, lista, null, 14)+'</div></div>';
+    } else h='<h2>'+esc(q[0])+'</h2>';
+    if (false) h+='<div class="postep'+(wszyscy?' gotowe':'')+'"><span>'+(wszyscy?'✓ Wszyscy odpowiedzieli':'Odpowiedziało')+' <b>'+odpow+' z '+lista.length+'</b></span><div class="pas-p"><i style="width:'+(lista.length?odpow*100/lista.length:0)+'%"></i></div></div>';
+    if (!online) h+='<div class="para">'+[0,1].map(function(k){
       var w=g[k];
       return '<div class="strona '+LIT[k]+'"><div class="lit">'+LIT[k]+'</div><div class="tx">'+esc(opcja(i,k+1))+'</div>'+
         (online?'<div class="licznik"><output aria-live="polite">'+(pokaz?w:'?')+'</output></div>'
                :'<div class="licznik"><button type="button" data-l="'+k+'" data-d="-1" aria-label="Odejmij głos dla '+LIT[k]+'">−</button><output aria-live="polite">'+((szac()&&p.a[i]+p.b[i]===0)?"–":jedn(w))+'</output><button type="button" data-l="'+k+'" data-d="1" aria-label="Dodaj głos dla '+LIT[k]+'">+</button></div>')+'</div>';
     }).join("")+'</div>';
-    if (online && !wszyscy){
+    if (online){}
+    else if (false){
       var brakuje = lista.filter(function(o){ return o.odp[i]==null; });
       h+='<div class="wskaz">Wyniki pokażą się, gdy odpowiedzą wszyscy. Ktoś wyszedł albo nie odpowiada? Kliknij „NASTĘPNE” albo pokaż wyniki klawiszem W.</div>'+
         (brakuje.length&&brakuje.length<lista.length?'<div class="czekamy"><span>Czekamy na:</span>'+chipy(brakuje.slice(0,30),null).replace('<div class="chipy">','<div class="chipy">')+(brakuje.length>30?'<span class="chip">+'+(brakuje.length-30)+'</span>':'')+'</div>':'');
     }
-    else if(pOnline()) h+='<div class="wskaz">Krótko skomentuj wynik z grupą i kliknij „NASTĘPNE”.</div>';
     else h+='<div class="wskaz">'+(szac()?'Duża grupa: poproś, żeby osoby z odpowiedzią A podniosły rękę w Teams. Oszacuj proporcję i ustaw ją przyciskami co 10%. Możesz też kliknąć „Dalej” i pominąć.':'Ręce w górę w Teams: kto wybrał A? Potem: kto wybrał B? Wpisz liczby albo kliknij „Dalej”, żeby pominąć liczenie.')+'</div>';
   } else if (e===N+1){
     var st=statystyki();
@@ -3044,8 +3200,13 @@ function pRysuj(){
       '<div class="pod">Ta sama zmiana trafia do osób, które potrzebują różnych informacji. O tym są dzisiejsze zajęcia. Pytania 7 i 8 to dwie osie modelu INSIGHTS: wrócimy do nich za chwilę.</div>'+
       (online?'<div><button class="link" id="p-koniec">Zakończ i usuń dane tej sesji</button></div>':'')+'</div>';
   }
-  sc.innerHTML=h; pZnacznik();
+  sc.innerHTML=h; pZnacznik(); pStanDoRodzica();
+  $("p-kosz").hidden = !online;
+  var dal=$("p-dalej"); dal.classList.remove("czerwony","zielony");
+  if (online && e>=1 && e<=N){ var nb=$("p-nast"); dal.classList.add(nb&&nb.classList.contains("zielony")?"zielony":"czerwony"); if(nb) nb.onclick=function(){ pIdz(1); }; animujWyn(sc,'p'); }
 }
+function pStanDoRodzica(){ try{ if(window.parent!==window) window.parent.postMessage({zml:"ib",ekran:p.ekran,ost:EKRANY-1},"*"); }catch(e){} }
+window.addEventListener("message",function(e){ var m=e.data; if(!m||m.zml!=="ib-ster"||$("prowadzacy").classList.contains("ukr")) return; if(m.cmd==="dalej") pIdz(1); else if(m.cmd==="wstecz") pIdz(-1); pStanDoRodzica(); });
 function pIdz(d){
   var n=Math.max(0,Math.min(EKRANY-1,p.ekran+d)); if(n===p.ekran) return;
   p.ekran=n; pPokaz=false; pZapisz(); pRysuj();
@@ -3061,6 +3222,14 @@ function glos(k,d){
 $("p-dalej").onclick=function(){ pIdz(1); };
 $("p-wstecz").onclick=function(){ pIdz(-1); };
 $("p-ins").onclick=function(){ location.hash="instrukcja"; };
+var koszT=null;
+$("p-kosz").onclick=function(){
+  var b=$("p-kosz"), t=b.querySelector("span");
+  if(!b.classList.contains("pot")){ b.classList.add("pot"); t.textContent="Usunąć wszystko? Kliknij ponownie"; clearTimeout(koszT); koszT=setTimeout(function(){ b.classList.remove("pot"); t.textContent="Wyczyść"; },5000); return; }
+  clearTimeout(koszT); t.textContent="Usuwam…";
+  pWyczysc().then(function(){ b.classList.remove("pot"); t.textContent="Usunięto ✓"; setTimeout(function(){ t.textContent="Wyczyść"; },2500); })
+    .catch(function(){ b.classList.remove("pot"); t.textContent="Nie udało się usunąć. Spróbuj ponownie"; });
+};
 function pelny(){ if(!document.fullscreenElement){ var d=document.documentElement; (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d); } else (document.exitFullscreen||function(){}).call(document); }
 $("p-pe").onclick=pelny;
 $("p-sc").addEventListener("click",function(e){
@@ -3070,10 +3239,7 @@ $("p-sc").addEventListener("click",function(e){
   if(e.target.closest("#p-kopiuj")){ kopiuj("Icebreaker „Na ile jesteśmy podobni?”: "+adresUczestnika(), $("p-skop")); return; }
   var k=e.target.closest("#p-koniec"); if(k){
     if(!k.dataset.pot){ k.dataset.pot="1"; k.textContent="Kliknij jeszcze raz: usunę imiona i odpowiedzi tej grupy"; return; }
-    zapisz("DELETE","sesje/"+p.kod).then(function(){
-      if(pSluch){ pSluch.zamknij(); pSluch=null; } pSesja=null;
-      p={ekran:0, tryb:"licz", a:new Array(N).fill(0), b:new Array(N).fill(0), kod:losKod(4)}; pZapisz(); pStan="laczy"; pStart();
-    }).catch(function(){ k.textContent="Nie udało się usunąć danych. Spróbuj ponownie."; delete k.dataset.pot; });
+    pWyczysc().catch(function(){ k.textContent="Nie udało się usunąć danych. Spróbuj ponownie."; delete k.dataset.pot; });
   }
 });
 $("p-sc").addEventListener("input",function(e){
@@ -3084,7 +3250,7 @@ $("p-sc").addEventListener("input",function(e){
 });
 document.addEventListener("keydown",function(e){
   if($("prowadzacy").classList.contains("ukr")||e.target.tagName==="INPUT") return;
-  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){ e.preventDefault(); pIdz(1); }
+  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){ e.preventDefault(); if(p.ekran>=EKRANY-1 && window.parent!==window){ try{ window.parent.postMessage({zml:"ib",ekran:p.ekran,ost:EKRANY-1,dalej:true},"*"); }catch(er){} } else pIdz(1); }
   else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); pIdz(-1); }
   else if(e.key==="f"||e.key==="F"){ pelny(); }
   else if((e.key==="w"||e.key==="W") && pOnline()){ pPokaz=true; pRysuj(); }

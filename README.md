@@ -1,35 +1,31 @@
 # ZML_2026_KWZ · Komunikacja w zmianie · materiały uczestnika
 
-Paczka do publikacji na GitHub Pages: `https://zmianolog.github.io/ZML_2026_KWZ/`.
-Są w niej tylko pliki dla uczestników i ekran prowadzącej. Prezentacja, program i pliki robocze tu nie trafiają.
+Strona: `https://zmianolog.github.io/ZML_2026_KWZ/`.
+Są tu tylko pliki, które otwierają telefony uczestników, oraz ekran icebreakera, który prezentacja wyświetla na slajdzie 4. Prezentacja, program i pliki robocze tu nie trafiają.
 
 ## Pliki
 
 | Plik | Dla kogo | Do czego |
 |---|---|---|
-| `index.html` | uczestnicy | lista: icebreaker i zadania Z01–Z04 |
-| `icebreaker.html` | uczestnicy i prowadząca | `#u` telefon, `#p` ekran prowadzącej (QR, licznik, NASTĘPNE, link do Teams), `#instrukcja` instrukcja |
-| `ustawienia.js` | Marcin | adres bazy dla trybu na żywo (pusty = tryb bez połączenia) |
-| `prowadzaca.html` | prowadząca | ekran na rzutnik: duża informacja o zadaniu, duży QR, przycisk „Kopiuj link do Teams” |
-| `ZML_2026_KWZ_Z01…Z04_*.html` | uczestnicy | zadania. Nazwy są takie same jak w kodach QR w prezentacji v3 i nie wolno ich zmieniać. |
+| `index.html` | uczestnicy | lista: icebreaker i zadania Z01–Z04 (jeden QR i jeden link w prezentacji) |
+| `icebreaker.html` | uczestnicy i prezentacja | `#u` telefon, `#p` ekran prowadzącej (wyświetlany w prezentacji na slajdzie 4), `#instrukcja` instrukcja |
+| `ustawienia.js` | Marcin | adres bazy Firebase dla trybu na żywo (pusty = tryb bez połączenia) |
+| `ZML_2026_KWZ_Z01…Z04_*.html` | uczestnicy | zadania. Nazw nie wolno zmieniać. |
 
-## Adresy dla prowadzącej
-- Ekran zadań: `https://zmianolog.github.io/ZML_2026_KWZ/prowadzaca.html` (zakładki Icebreaker, Z01–Z04; strzałki ← →)
-- Icebreaker: `https://zmianolog.github.io/ZML_2026_KWZ/icebreaker.html#p`
-- Instrukcja icebreakera: `https://zmianolog.github.io/ZML_2026_KWZ/icebreaker.html#instrukcja`
+## Prowadząca
+Prowadząca pracuje tylko z plikiem prezentacji. Na slajdzie 4 strzałka, spacja albo pilot prowadzą icebreaker: start z kodem QR, pytania 1–10, podsumowanie, pomost. Po ostatnim ekranie prezentacja przechodzi na slajd 5. Przycisk „Pomiń icebreaker →” przechodzi dalej od razu.
 
-## Publikacja (Marcin)
-1. W repozytorium `zmianolog/ZML_2026_KWZ` wgraj zawartość tego folderu do katalogu głównego gałęzi `main` (Add file → Upload files).
-2. Otwórz Settings → Pages. W polu Source wybierz „Deploy from a branch”, potem gałąź `main` i folder `/ (root)`. Zapisz.
-3. Po 1–2 minutach otwórz `https://zmianolog.github.io/ZML_2026_KWZ/` na telefonie i sprawdź listę zadań.
-4. Tryb na żywo icebreakera: po założeniu bazy wpisz jej adres w `ustawienia.js` w cudzysłowie i zatwierdź zmianę. Nic więcej nie trzeba zmieniać.
+Przycisk „Wyczyść” (kosz) na ekranie icebreakera usuwa odpowiedzi bieżącej sesji. Sesje starsze niż 12 godzin usuwają się same przy starcie nowej.
 
-## Co zmieniło się wobec wersji z audytu
-- Z01–Z04: waga z około 500 KB do 254 KB (usunięta nieużywana biblioteka postaci i dwie grubości czcionki), przycisk „Sprawdź wyniki” znika po sprawdzeniu, czytelny wynik procentowy, forma neutralna w Z01 („mam przeanalizowane dane”), `noindex`.
-- `index.html`: dodana karta icebreakera, `noindex`.
-- Nowe pliki: `icebreaker.html` (v4), `ustawienia.js`, `prowadzaca.html`.
+## Icebreaker na telefonie
+- Po własnej odpowiedzi uczestnik widzi pasek wyników grupy (A granat, B miód) z imionami.
+- Po każdej odpowiedzi telefon pokazuje krótką animację nagrody (10 wariantów, losowo, bez powtórzeń). Przy ograniczonym ruchu w ustawieniach telefonu pokazuje się samo słowo pochwały.
+- Imię ma najwyżej 12 znaków.
+
+## Firebase
+Projekt `zml-icebreaker`, region europe-west1, plan Spark. Reguły są w pliku `firebase_reguly.json` w folderze `3_Firebase_opcjonalnie` na pulpicie Marcina (węzły `aktywna`, `starty`, `sesje`).
 
 ## Prywatność
-- Wszystkie strony mają `noindex`, więc wyszukiwarki ich nie indeksują. Strona jest jednak publiczna dla każdego, kto zna adres. Na darmowym koncie repozytorium też jest publiczne.
+- Wszystkie strony mają `noindex`, więc wyszukiwarki ich nie indeksują. Strona jest jednak publiczna dla każdego, kto zna adres.
 - Zadania Z01–Z04 nic nie wysyłają: odpowiedzi zostają w telefonie.
-- Icebreaker w trybie na żywo wysyła imię i odpowiedzi do Firebase (region UE). Dane kasuje przycisk „Zakończ i usuń dane tej sesji”.
+- Icebreaker w trybie na żywo wysyła imię i odpowiedzi do Firebase (region UE). Dane usuwa kosz „Wyczyść”, a sesje starsze niż 12 godzin usuwają się same.
