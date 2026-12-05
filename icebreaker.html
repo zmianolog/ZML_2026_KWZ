@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--m);outline-offs
 .opc .lit{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--tlo);color:var(--g)}
 .opc[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .opc[aria-pressed=true] .lit{background:var(--m);color:var(--nm)}
-.kod{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kod .k{border-radius:12px;padding:6px 0 8px;text-align:center;background:var(--g);color:#fff}
 .kod .k small{display:block;font-size:12px;opacity:.85}
 .kod .k span{display:block;font-size:30px;font-weight:800;line-height:1.1}
@@ -283,14 +283,14 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   <h2>1. Cel i miejsce w zajęciach</h2>
   <ul>
    <li><b>Miejsce:</b> otwarcie zajęć, zaraz po powitaniu (program: minuty 2–9).</li>
-   <li><b>Cel:</b> uczestnicy poznają się, ruszają z miejsc i od pierwszych minut widzą, że ta sama sytuacja dzieli grupę na osoby o różnych preferencjach.</li>
-   <li><b>Pomost do tematu:</b> pytania 7 i 8 to dwie osie modelu INSIGHTS (część A), a pytanie 10 dotyczy podejścia do zmiany.</li>
+   <li><b>Cel:</b> uczestnicy poznają się i od pierwszych minut widzą, że ta sama sytuacja dzieli grupę na osoby o różnych preferencjach.</li>
+   <li><b>Pomost do tematu:</b> pytania 4 i 5 to dwie osie modelu INSIGHTS (część A), a pytanie 6 dotyczy podejścia do zmiany.</li>
    <li><b>Czas:</b> 7 minut.</li>
   </ul>
 
   <h2>2. Jak to działa</h2>
   <p><b>Tryb ze wspólnym tempem (zwykle).</b> Uczestnicy skanują QR i wpisują imię. Na ekranie widzisz, ile osób dołączyło. Klikasz „START PYTAŃ”, a potem „NASTĘPNE”. Każde pytanie pojawia się na wszystkich telefonach naraz. Widzisz, ile osób już odpowiedziało i na kogo czekasz. Gdy odpowiedzą wszyscy, na ekranie pojawia się wynik. Na koniec strona sama pokazuje najbardziej podobne pary, a każdy uczestnik widzi na telefonie, z kim ma najwięcej wspólnego.</p>
-  <p><b>Tryb bez połączenia (awaryjny).</b> Gdy usługa nie odpowiada, strona po kilku sekundach sama się na niego przełącza. Na ekranie zobaczysz „Tryb bez połączenia”. Uczestnicy odpowiadają wtedy we własnym tempie i dostają kod z 10 liter A/B. Porównują kody między sobą, a Ty pokazujesz pytania i liczysz podniesione ręce.</p>
+  <p><b>Tryb bez połączenia (awaryjny).</b> Gdy usługa nie odpowiada, strona po kilku sekundach sama się na niego przełącza. Na ekranie zobaczysz „Tryb bez połączenia”. Uczestnicy odpowiadają wtedy we własnym tempie i dostają kod z 6 liter A/B. Porównują kody między sobą, a Ty pokazujesz pytania i liczysz podniesione ręce.</p>
 
   <h2>3. Czego potrzebujesz</h2>
   <ul>
@@ -311,9 +311,9 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   <div class="tab-wrap"><table>
    <tr><th>Minuty</th><th>Ekran</th><th>Co robisz</th></tr>
    <tr><td>0–1</td><td>Start z kodem QR i licznikiem osób</td><td>Poproś o telefony, zeskanowanie kodu i wpisanie imienia. Gdy licznik się zatrzyma, kliknij „START PYTAŃ”.</td></tr>
-   <tr><td>1–4</td><td>Pytania 1–10</td><td>Gdy pasek postępu zrobi się zielony („Wszyscy odpowiedzieli”), skomentuj wynik jednym zdaniem i kliknij „NASTĘPNE”. Przy pytaniach 7, 8 i 10 zatrzymaj się na chwilę dłużej.</td></tr>
-   <tr><td>4–6</td><td>Podsumowanie</td><td>Pokaż najbardziej podobną parę. Poproś, żeby wszyscy wstali i znaleźli osobę, którą telefon pokazał jako najbardziej podobną.</td></tr>
-   <tr><td>6–7</td><td>Pomost do tematu</td><td>Omów pytanie 10 i przejdź do zajęć. Po zajęciach kliknij „Zakończ i usuń dane tej sesji”.</td></tr>
+   <tr><td>1–4</td><td>Pytania 1–6</td><td>Gdy pasek postępu zrobi się zielony („Wszyscy odpowiedzieli”), skomentuj wynik jednym zdaniem i kliknij „NASTĘPNE”. Przy pytaniach 4, 5 i 6 zatrzymaj się na chwilę dłużej.</td></tr>
+   <tr><td>4–6</td><td>Podsumowanie</td><td>Pokaż najbardziej podobną parę. Poproś, żeby kilka osób napisało na czacie Teams, kogo telefon pokazał jako najbardziej podobną osobę.</td></tr>
+   <tr><td>6–7</td><td>Pomost do tematu</td><td>Omów pytanie 6 i przejdź do zajęć. Po zajęciach kliknij „Zakończ i usuń dane tej sesji”.</td></tr>
   </table></div>
   <p><b>Ktoś nie odpowiada?</b> Pod pytaniem widzisz listę „Czekamy na”. Zapytaj te osoby albo po prostu kliknij „NASTĘPNE”. Wyniki możesz też pokazać wcześniej klawiszem W. Osoba, która dołączy później, zaczyna od bieżącego pytania.</p>
   <p><b>Klawisze:</b> strzałka w prawo lub spacja to NASTĘPNE, strzałka w lewo to cofnięcie, W pokazuje wyniki, F włącza pełny ekran. Pilot do prezentacji też działa.</p>
@@ -328,7 +328,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
    <tr><th>Liczba osób</th><th>Co zmieniasz</th></tr>
    <tr><td>2–5</td><td>Dołącz sama ze swojego telefonu, żeby były pary do porównania.</td></tr>
    <tr><td>6–90</td><td>Przebieg standardowy.</td></tr>
-   <tr><td>ponad 90</td><td>Usługa przyjmuje około 95 telefonów naraz. Kolejne przejdą w tryb bez połączenia. Wtedy pokaż na rzutniku pytania 7, 8 i 10 i licz ręce (w trybie bez połączenia wybierz „ponad 30 osób · szacuję proporcję”).</td></tr>
+   <tr><td>ponad 90</td><td>Usługa przyjmuje około 95 telefonów naraz. Kolejne przejdą w tryb bez połączenia. Wtedy pokaż na rzutniku pytania 4, 5 i 6 i licz ręce (w trybie bez połączenia wybierz „ponad 30 osób · szacuję proporcję”).</td></tr>
   </table></div>
 
   <h2>7. Gdy coś nie działa</h2>
@@ -343,8 +343,8 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
   <h2>8. Zmiana pytań</h2>
   <p>Pytania są na początku skryptu w pliku, w tablicy <code>PYTANIA</code>. Każde ma treść i dwie odpowiedzi. Pod nią są dwie pule zapasowe po 12 par: <code>PULA_INSIGHTS</code> (każda para ma oznaczoną oś modelu) i <code>PULA_NEUTRALNA</code>. Żeby podmienić parę, skopiuj wiersz z puli w miejsce pary w <code>PYTANIA</code>.</p>
   <ul>
-   <li>Zachowaj 10 pytań.</li>
-   <li>Pytania 7 i 8 zostaw z osi modelu, a pytanie o zmianę na miejscu 10, bo na nich opiera się pomost do tematu.</li>
+   <li>Zachowaj 6 pytań.</li>
+   <li>Pytania 4 i 5 zostaw z osi modelu, a pytanie o zmianę na miejscu 6, bo na nich opiera się pomost do tematu.</li>
    <li>Zmieniaj pytania przed zajęciami, nigdy w trakcie.</li>
   </ul>
  </main>
@@ -2664,22 +2664,18 @@ var qrcode = function() {
 var BAZA = String(window.ICEBREAKER_BAZA || "");   /* adres wpisuje się w pliku ustawienia.js */
 var ADRES_DOMYSLNY = "https://zmianolog.github.io/ZML_2026_KWZ/icebreaker.html";
 
-var PYTANIA = [   /* zestaw zatwierdzony 5.12.2026: [pytanie, odpowiedź A, odpowiedź B] */
+var PYTANIA = [   /* zestaw zatwierdzony 5.12.2026 (6 pytań): [pytanie, odpowiedź A, odpowiedź B] */
  ["Jaką wodę wybierasz?", "Zwykłą", "Gazowaną"],
  ["Co wybierasz?", "Kawę", "Herbatę"],
  ["Gdzie wolisz odpoczywać?", "W górach", "Nad morzem"],
- ["Wieczór z…", "książką", "serialem"],
- ["Kiedy pracuje Ci się lepiej?", "Rano", "Wieczorem"],
- ["Ulubiona pora roku?", "Lato", "Zima"],
- /* 7 i 8: dwie osie modelu INSIGHTS (ekstrawersja–introwersja, myślenie–odczuwanie) */
+ /* 4 i 5: dwie osie modelu INSIGHTS (ekstrawersja–introwersja, myślenie–odczuwanie) */
  ["Na spotkaniu…", "myślę na głos", "najpierw przemyślę"],
  ["Decyduję na podstawie…", "faktów", "skutków dla ludzi"],
- ["Gdy trzeba coś ustalić…", "wolę zadzwonić", "wolę napisać"],
- /* 10: pomost do tematu zajęć – zostaw na ostatnim miejscu */
+ /* 6: pomost do tematu zajęć – zostaw na ostatnim miejscu */
  ["Przy zmianie…", "chcę znać cały plan", "wolę zacząć i zobaczyć"]
 ];
 /* ===== PULE ZAPASOWE do podmiany. Żeby podmienić parę, skopiuj wiersz z puli do PYTANIA.
-   Zostaw 10 pytań. Wszyscy uczestnicy muszą mieć ten sam plik, bo kody porównuje się pozycja po pozycji. ===== */
+   Zostaw 6 pytań. Wszyscy uczestnicy muszą mieć ten sam plik, bo kody porównuje się pozycja po pozycji. ===== */
 var PULA_INSIGHTS = [   /* E–I = ekstrawersja–introwersja, M–O = myślenie–odczuwanie */
  ["Na spotkaniu…", "myślę na głos", "najpierw przemyślę"],                                   /* E–I */
  ["Po intensywnym tygodniu ładuję baterie…", "ze znajomymi", "w ciszy, u siebie"],            /* E–I */
@@ -2826,7 +2822,7 @@ if (!u.id || (uSesja && u.sesja!==uSesja)){ u = {sesja:uSesja, id:losKod(12), im
 var uOsobyD = {}; var uPyt = null, uSluch = null, uOst = -1, uTimer = null, uWyniki = null, uPolaczenie = "";
 function uZapisz(){ pisz(KU,u); }
 function uOnline(){ return u.tryb==="online"; }
-function kodTxt(o){ var a=[]; for(var i=0;i<N;i++) a.push(o[i]==null?"·":LIT[o[i]]); return a.join("").replace(/^(.{5})/,"$1 "); }
+function kodTxt(o){ var a=[]; for(var i=0;i<N;i++) a.push(o[i]==null?"·":LIT[o[i]]); return a.join("").replace(/^(.{3})/,"$1 "); }
 function pelne(o){ var a=[]; for(var i=0;i<N;i++) a.push(o[i]==null?null:o[i]); return a; }
 function kafelki(o, porownaj, klik){
   return '<div class="kod">'+pelne(o).map(function(v,i){
@@ -2912,7 +2908,7 @@ function uKodHtml(){
       (najm?'<p style="margin-top:8px;font-size:16px">Najmniej wspólnego masz z: <b>'+esc(najm.imie)+'</b> · '+najm.z+' z '+najm.w+'</p>':'')+'</div>'+
       '<div class="ram"><h2>Na koniec</h2><p>Gdy prowadząca poprosi, powiedz, z kim masz najwięcej wspólnego, i sprawdźcie, w czym się różnicie.</p></div>';
   } else {
-    h += '<div class="ram zl"><h2>Porównaj kody na czacie Teams</h2><ol><li>Wklej swój kod na czacie spotkania.</li><li>Porównaj go z kodami innych osób: policz, na ilu pozycjach macie tę samą literę.</li><li>Znajdź osobę z najwyższą zgodnością. Zgodność 8 z 10 lub więcej to Twój „bliźniak”.</li></ol></div>';
+    h += '<div class="ram zl"><h2>Porównaj kody na czacie Teams</h2><ol><li>Wklej swój kod na czacie spotkania.</li><li>Porównaj go z kodami innych osób: policz, na ilu pozycjach macie tę samą literę.</li><li>Znajdź osobę z najwyższą zgodnością. Zgodność 5 z 6 lub więcej to Twój „bliźniak”.</li></ol></div>';
   }
   h += '<button class="przycisk'+(uOnline()&&uWyniki&&uWyniki.length?' dr':'')+'" id="u-por">Policz zgodność z kodem innej osoby</button>'+
     '<details class="ram"><summary>Pokaż moje odpowiedzi</summary><ol class="moje">'+PYTANIA.map(function(p,i){ var v=u.odp[i]; return '<li>'+(v==null?'brak odpowiedzi':'<b>'+LIT[v]+'</b> · '+esc(cap(p[v+1])))+'</li>';}).join("")+'</ol></details>'+
@@ -2922,17 +2918,17 @@ function uKodHtml(){
 function uPorHtml(){
   var por = u.por.length===N?u.por:new Array(N).fill(null), pel = por.every(function(x){return x!=null;});
   var zg = 0; por.forEach(function(x,i){ if(x!=null && x===u.odp[i]) zg++; });
-  var opis = zg>=8?"Jesteście bardzo podobni. Sprawdźcie, czym się różnicie.":zg>=4?"Macie sporo wspólnego, ale też wyraźne różnice.":"Jesteście swoimi przeciwieństwami. Porozmawiajcie o pytaniu 10.";
+  var opis = zg>=N-1?"Jesteście bardzo podobni. Sprawdźcie, czym się różnicie.":zg>=Math.ceil(N/2)?"Macie sporo wspólnego, ale też wyraźne różnice.":"Jesteście swoimi przeciwieństwami. Porozmawiajcie o pytaniu "+N+".";
   return '<div class="ek"><h1>Policz <b>zgodność</b></h1>'+
     '<p>Dotknij każdej pozycji, żeby wpisać literę z kodu drugiej osoby. Każde dotknięcie zmienia: ? → A → B.</p>'+
     kafelki(por,u.odp,true)+
-    '<div class="ram wynik-por">'+(pel?'<div class="l">'+zg+' <small>z 10</small></div><p>'+opis+'</p>':'<div class="l">'+zg+' <small>zgodnych</small></div><p>Uzupełnij wszystkie 10 pozycji.</p>')+'</div>'+
+    '<div class="ram wynik-por">'+(pel?'<div class="l">'+zg+' <small>z '+N+'</small></div><p>'+opis+'</p>':'<div class="l">'+zg+' <small>zgodnych</small></div><p>Uzupełnij wszystkie '+N+' pozycji.</p>')+'</div>'+
     '<p style="font-size:15px;color:var(--t2)">Twój kod dla porównania:</p>'+kafelki(u.odp)+
     '<button class="przycisk dr" id="u-wyczysc">Wyczyść i porównaj z kolejną osobą</button>'+
     '<button class="przycisk" id="u-kod">Wróć do mojego kodu</button></div>';
 }
 
-/* ===== Nagrody po odpowiedzi: 10 lekkich animacji, każda raz na 10 pytań, w losowej kolejności ===== */
+/* ===== Nagrody po odpowiedzi: 10 lekkich animacji, bez powtórzeń w jednej rundzie, w losowej kolejności ===== */
 var NAG_KOL=["#1F4460","#E8B62C","#163450","#F2CD5C","#2F5F82"];
 var NAG_SLOWA=["Jest!","Super!","Dzięki!","Brawo!","Świetnie!","Zapisane!","Pięknie!","Tak trzymać!","Mamy to!","Ekstra!"];
 function nagMieszaj(n){ var a=[]; for(var i=0;i<n;i++) a.push(i); for(i=n-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -2974,7 +2970,7 @@ function uRysuj(){
   else if (uOnline()){
     if (!u.dolaczyl){
       h = '<div class="ek"><h1>Na ile jesteśmy <b>podobni?</b></h1>'+
-        '<p>Odpowiesz na 10 szybkich pytań razem z całą grupą. Nie ma dobrych ani złych wyborów.</p>'+
+        '<p>Odpowiesz na 6 szybkich pytań razem z całą grupą. Nie ma dobrych ani złych wyborów.</p>'+
         (u.sesja?'':'<label class="lb" for="u-kod">Kod sesji z ekranu prowadzącej (4 znaki)</label><input id="u-kod" class="pole kodpole" type="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">')+
         '<label class="lb" for="u-imie">Twoje imię (samo imię, do 12 znaków)</label>'+
         '<input id="u-imie" class="pole" type="text" maxlength="12" autocomplete="given-name" enterkeyhint="go" value="'+esc(u.imie)+'">'+
@@ -3002,8 +2998,8 @@ function uRysuj(){
     if (!u.krok){
       h = '<div class="ek"><h1>Na ile jesteśmy <b>podobni?</b></h1>'+
         (BAZA&&u.sesja?'<div class="ram zap">Nie udało się połączyć z ekranem prowadzącej. Odpowiadaj we własnym tempie.</div>':'')+
-        '<p>Odpowiedz na 10 szybkich pytań. Każde ma dwie odpowiedzi. Nie ma dobrych ani złych wyborów.</p>'+
-        '<div class="ram"><h2>Jak to działa</h2><ol><li>Wybierz jedną z dwóch odpowiedzi w każdym pytaniu.</li><li>Na końcu dostaniesz swój kod z 10 liter.</li><li>Porównaj kod z innymi osobami i znajdź osobę najbardziej podobną do Ciebie.</li></ol></div>'+
+        '<p>Odpowiedz na 6 szybkich pytań. Każde ma dwie odpowiedzi. Nie ma dobrych ani złych wyborów.</p>'+
+        '<div class="ram"><h2>Jak to działa</h2><ol><li>Wybierz jedną z dwóch odpowiedzi w każdym pytaniu.</li><li>Na końcu dostaniesz swój kod z 6 liter.</li><li>Porównaj kod z innymi osobami i znajdź osobę najbardziej podobną do Ciebie.</li></ol></div>'+
         '<button class="przycisk" id="u-start">Zaczynam</button></div>';
       klucz="start";
     } else if (u.krok<=N){ h=uPytanieHtml(u.krok-1,false); klucz="q"+u.krok; if(u.krok===1 && BAZA && u.sesja) h=h.replace('<div class="pyt">','<div class="ram zap">Brak połączenia z ekranem prowadzącej. Odpowiadaj we własnym tempie.</div><div class="pyt">'); }
@@ -3144,7 +3140,7 @@ function pRysuj(){
     var cel=adresUczestnika(), plik=!/^https?:$/.test(location.protocol);
     h='<div class="start"><div><h2>Zeskanuj kod aparatem telefonu</h2>'+
       (online?'<ol class="kroki"><li>Wpisz imię i dołącz.</li><li>Odpowiadaj na pytania, które pojawią się na telefonie.</li><li>Na końcu zobaczysz, kto jest najbardziej podobny do Ciebie.</li></ol>'
-             :'<ol class="kroki"><li>Odpowiedz na 10 szybkich pytań.</li><li>Zobacz swój kod z 10 liter.</li><li>Porównaj kod na czacie Teams i znajdź osobę najbardziej podobną do Ciebie.</li></ol>')+
+             :'<ol class="kroki"><li>Odpowiedz na 6 szybkich pytań.</li><li>Zobacz swój kod z 6 liter.</li><li>Porównaj kod na czacie Teams i znajdź osobę najbardziej podobną do Ciebie.</li></ol>')+
       '<div class="adr">'+esc(cel.replace(/^https?:\/\//,""))+'</div>'+
       '<div class="teams"><button type="button" id="p-kopiuj">Kopiuj link do Teams</button><span class="ok" id="p-skop" aria-live="polite"></span></div>'+
       (online?'<div class="licz-duzy"><b>'+lista.length+'</b> '+osob(lista.length)+' '+(lista.length===1?'dołączyła':osob(lista.length)==='osoby'?'dołączyły':'dołączyło')+' <span class="kod-s">kod sesji: '+p.kod+'</span></div>'+chipy(lista,null)
@@ -3199,7 +3195,7 @@ function pRysuj(){
     var g10=glosy(N-1), a=g10[0], b=g10[1], ma=a+b>0;
     h='<div class="most"><div class="duza">'+(ma&&szac()?'Około <em>'+a+'%</em> grupy chce znać cały plan. Około <em>'+b+'%</em> woli zacząć i zobaczyć.':ma?'<em>'+a+' '+osob(a)+'</em> '+(osob(a)==='osoby'?'chcą':'chce')+' znać cały plan. <em>'+b+' '+osob(b)+'</em> '+(osob(b)==='osoby'?'wolą':'woli')+' zacząć i zobaczyć.':'Jedni przed zmianą chcą znać cały plan. Inni wolą zacząć i zobaczyć.')+'</div>'+
       '<div class="pyt-dys">Jak napisać jeden komunikat o zmianie, który przekona obie grupy?</div>'+
-      '<div class="pod">Ta sama zmiana trafia do osób, które potrzebują różnych informacji. O tym są dzisiejsze zajęcia. Pytania 7 i 8 to dwie osie modelu INSIGHTS: wrócimy do nich za chwilę.</div>'+
+      '<div class="pod">Ta sama zmiana trafia do osób, które potrzebują różnych informacji. O tym są dzisiejsze zajęcia. Pytania 4 i 5 to dwie osie modelu INSIGHTS: wrócimy do nich za chwilę.</div>'+
       (online?'<div><button class="link" id="p-koniec">Zakończ i usuń dane tej sesji</button></div>':'')+'</div>';
   }
   sc.innerHTML=h; pZnacznik(); pStanDoRodzica();
