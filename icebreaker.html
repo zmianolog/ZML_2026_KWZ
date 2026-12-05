@@ -228,6 +228,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:800;
 #nagroda .gw{width:16px;height:16px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 #nagroda .gw5{width:18px;height:18px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 #nagroda .sl{font-style:normal;font-weight:800;font-size:22px;color:var(--g);background:#fff;border:2px solid var(--m);border-radius:999px;padding:6px 18px;box-shadow:0 6px 18px rgba(31,68,96,.18);white-space:nowrap}
+.w-ramce #p-skr{display:none}
 </style>
 </head>
 <body>
@@ -3063,6 +3064,7 @@ function confirmReset(){
 var p = czytaj(KP, {});
 if (!p.a || p.a.length!==N){ p = {ekran:0, tryb:"licz", a:new Array(N).fill(0), b:new Array(N).fill(0)}; }
 if (!p.kod) p.kod = losKod(4);
+if (!p.czas || Date.now()-p.czas > 12*3600*1000){ p = {ekran:0, tryb:p.tryb||"licz", a:new Array(N).fill(0), b:new Array(N).fill(0), kod:losKod(4), czas:Date.now()}; try{ localStorage.setItem(KP, JSON.stringify(p)); }catch(e){} }
 var EKRANY = N+3;  /* 0 start, 1..N pytania, N+1 podsumowanie, N+2 pomost */
 var pSesja = null, pSluch = null, pStan = BAZA?"laczy":"offline", pPokaz = false;
 function pZapisz(){ pisz(KP,p); }
@@ -3112,7 +3114,7 @@ function pWyczysc(){
   return zapisz("DELETE","sesje/"+stary).then(function(){
     zapisz("DELETE","starty/"+stary).catch(function(){});
     if(pSluch){ pSluch.zamknij(); pSluch=null; } pSesja=null;
-    p={ekran:0, tryb:"licz", a:new Array(N).fill(0), b:new Array(N).fill(0), kod:losKod(4)}; pZapisz(); pStan="laczy"; pStart();
+    p={ekran:0, tryb:"licz", a:new Array(N).fill(0), b:new Array(N).fill(0), kod:losKod(4), czas:Date.now()}; pZapisz(); pStan="laczy"; pStart();
   });
 }
 function pZnacznik(){ var z=$("p-polacz"); if(!z) return; z.className="polacz "+pStan; z.textContent = pStan==="ok"?"Połączono":pStan==="przerwa"?"Łączę ponownie…":pStan==="laczy"?"Łączę…":"Tryb bez połączenia"; }
@@ -3205,8 +3207,9 @@ function pRysuj(){
   var dal=$("p-dalej"); dal.classList.remove("czerwony","zielony");
   if (online && e>=1 && e<=N){ var nb=$("p-nast"); dal.classList.add(nb&&nb.classList.contains("zielony")?"zielony":"czerwony"); if(nb) nb.onclick=function(){ pIdz(1); }; animujWyn(sc,'p'); }
 }
+if(window.parent!==window) document.documentElement.classList.add("w-ramce");
 function pStanDoRodzica(){ try{ if(window.parent!==window) window.parent.postMessage({zml:"ib",ekran:p.ekran,ost:EKRANY-1},"*"); }catch(e){} }
-window.addEventListener("message",function(e){ var m=e.data; if(!m||m.zml!=="ib-ster"||$("prowadzacy").classList.contains("ukr")) return; if(m.cmd==="dalej") pIdz(1); else if(m.cmd==="wstecz") pIdz(-1); pStanDoRodzica(); });
+window.addEventListener("message",function(e){ var m=e.data; if(!m||m.zml!=="ib-ster"||$("prowadzacy").classList.contains("ukr")) return; if(m.cmd==="dalej") pIdz(1); else if(m.cmd==="wstecz") pIdz(-1); else if(m.cmd==="idz" && typeof m.n==="number") pIdz(m.n-p.ekran); pStanDoRodzica(); });
 function pIdz(d){
   var n=Math.max(0,Math.min(EKRANY-1,p.ekran+d)); if(n===p.ekran) return;
   p.ekran=n; pPokaz=false; pZapisz(); pRysuj();

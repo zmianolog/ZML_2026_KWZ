@@ -1,19 +1,19 @@
 # ZML_2026_KWZ · Komunikacja w zmianie · materiały uczestnika
 
 Strona: `https://zmianolog.github.io/ZML_2026_KWZ/`.
-Są tu tylko pliki, które otwierają telefony uczestników, oraz ekran icebreakera, który prezentacja wyświetla na slajdzie 4. Prezentacja, program i pliki robocze tu nie trafiają.
+Są tu tylko pliki, które otwierają telefony uczestników, oraz ekran icebreakera, który prezentacja wyświetla na slajdach 4 i 5. Prezentacja, program i pliki robocze tu nie trafiają.
 
 ## Pliki
 
 | Plik | Dla kogo | Do czego |
 |---|---|---|
 | `index.html` | uczestnicy | lista: icebreaker i zadania Z01–Z04 (jeden QR i jeden link w prezentacji) |
-| `icebreaker.html` | uczestnicy i prezentacja | `#u` telefon, `#p` ekran prowadzącej (wyświetlany w prezentacji na slajdzie 4), `#instrukcja` instrukcja |
+| `icebreaker.html` | uczestnicy i prezentacja | `#u` telefon, `#p` ekran prowadzącej (wyświetlany w prezentacji na slajdach 4 i 5), `#instrukcja` instrukcja |
 | `ustawienia.js` | Marcin | adres bazy Firebase dla trybu na żywo (pusty = tryb bez połączenia) |
 | `ZML_2026_KWZ_Z01…Z04_*.html` | uczestnicy | zadania. Nazw nie wolno zmieniać. |
 
 ## Prowadząca
-Prowadząca pracuje tylko z plikiem prezentacji. Na slajdzie 4 strzałka, spacja albo pilot prowadzą icebreaker: start z kodem QR, pytania 1–10, podsumowanie, pomost. Po ostatnim ekranie prezentacja przechodzi na slajd 5. Przycisk „Pomiń icebreaker →” przechodzi dalej od razu.
+Prowadząca pracuje tylko z plikiem prezentacji. Slajd 4 to dołączanie (kod QR i lista osób), slajd 5 to ekran prowadzącej: pytanie, wyniki, NASTĘPNE. Na slajdzie 5 strzałka, spacja albo pilot przechodzą przez pytania, podsumowanie i pomost, a potem prezentacja idzie dalej. Przycisk „Pomiń icebreaker →” przechodzi dalej od razu.
 
 Przycisk „Wyczyść” (kosz) na ekranie icebreakera usuwa odpowiedzi bieżącej sesji. Sesje starsze niż 12 godzin usuwają się same przy starcie nowej.
 
