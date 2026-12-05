@@ -3018,6 +3018,7 @@ function pRysuj(){
       h+='<div class="wskaz">Wyniki pokażą się, gdy odpowiedzą wszyscy. Ktoś wyszedł albo nie odpowiada? Kliknij „NASTĘPNE” albo pokaż wyniki klawiszem W.</div>'+
         (brakuje.length&&brakuje.length<lista.length?'<div class="czekamy"><span>Czekamy na:</span>'+chipy(brakuje.slice(0,30),null).replace('<div class="chipy">','<div class="chipy">')+(brakuje.length>30?'<span class="chip">+'+(brakuje.length-30)+'</span>':'')+'</div>':'');
     }
+    else if(pOnline()) h+='<div class="wskaz">Krótko skomentuj wynik z grupą i kliknij „NASTĘPNE”.</div>';
     else h+='<div class="wskaz">'+(szac()?'Duża grupa: poproś, żeby osoby z odpowiedzią A podniosły rękę w Teams. Oszacuj proporcję i ustaw ją przyciskami co 10%. Możesz też kliknąć „Dalej” i pominąć.':'Ręce w górę w Teams: kto wybrał A? Potem: kto wybrał B? Wpisz liczby albo kliknij „Dalej”, żeby pominąć liczenie.')+'</div>';
   } else if (e===N+1){
     var st=statystyki();
